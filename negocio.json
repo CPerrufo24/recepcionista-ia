@@ -1,0 +1,7 @@
+{
+  "nombre": "Aire Fresco",
+  "giro": "Instalación y servicio de minisplits",
+  "servicios": ["Instalación", "Mantenimiento", "Reparación"],
+  "horario": "lunes a sábado de 9 a 19 h",
+  "nota": "Negocio ficticio de la demo. Para un cliente real se cambia este archivo."
+}

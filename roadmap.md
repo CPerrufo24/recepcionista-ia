@@ -32,11 +32,9 @@ Respuesta prometida igual que en la web: menos de 24 horas en días hábiles.
 5. Despliegue en el Servidor y enlace para compartir.
 
 ## Pendientes al retomar
-- Nada de código todavía. Repo `CPerrufo24/recepcionista-ia` creado y `main` subido (remoto por el alias `github-personal`). Sin `.env` ni servicios corriendo.
-- Decidido 2026-10-26: la recepcionista es la de RobinnovaLab (ya no hay empresa ficticia).
-- Decisiones del 2026-10-26:
-  - Se llama **Robi**, como el chatbot de la web.
-  - **Número:** el gratuito de la cuenta de prueba de Twilio (de EE. UU.). Mientras la cuenta siga en prueba, solo pueden llamar números verificados en Twilio y antes de conectar suena un aviso de "trial account". Sirve para desarrollar; para clientes reales hay que subir la cuenta a pago (y, si se quiere, un número mexicano con su bundle regulatorio).
-  - **Al terminar la llamada:** solo aviso a Carlos con un resumen (nombre, área, qué necesita); nunca transfiere.
-  - **Leads:** en el backend propio (SQLite y luego Postgres en el Servidor), que alimenta el panel.
-- Abrir cuentas de Vapi y Twilio.
+- **Giro (2026-12-03, sesión de VideosPromocionales):** primero va **Robi por WhatsApp** (no voz) como el paquete **«WhatsApp a sistema» ($3,500)**: el cliente escribe al WhatsApp del negocio, Robi platica, Gemini saca los datos y la solicitud queda con folio en la hoja del negocio; los avisos de estado y recordatorios salen por WhatsApp. La demo usa el negocio ficticio «Aire Fresco» (`negocio.json`) y la misma hoja y Apps Script de la demo del paquete Formulario (`VideosPromocionales/06-formulario-sistema/apps-script/Codigo.gs`, `doPost` + `avisoWA_`). La voz (Vapi/Twilio) queda para después.
+- **Código (hecho 2026-12-03):** `app/main.py` (FastAPI: `GET/POST /webhook` de Meta, `POST /aviso` con secreto para la hoja, `/salud`), `app/robi.py` (Gemini `gemini-3.8-flash` por AI Studio con esquema JSON; deduce el servicio, pide solo lo que falta), `app/whatsapp.py` (Cloud API; `WA_DRY=1` solo imprime), `app/estado.py` (pláticas en SQLite `robi.db`, ignorado; evita contestar dos veces los reintentos de Meta; `#reiniciar` borra la plática). Pruebas: `uv run pytest` (3 OK). Correr: `uv run --env-file .env uvicorn app.main:app --host 127.0.0.1 --port 8790`.
+- **`.env` local (ignorado):** ya tiene GEMINI_API_KEY, WA_VERIFY_TOKEN, GAS_SECRET y AVISO_SECRET (los dos secretos también están en las propiedades del Apps Script). Faltan `WA_TOKEN`, `WA_PHONE_ID` (Meta) y `GAS_URL` (app web del Apps Script). Cambiar `WA_DRY=0` para enviar de verdad.
+- **Falta (Carlos):** app de Meta con WhatsApp y número de prueba (su cel como destinatario; el token temporal dura 24 h); publicar el Apps Script como app web (Yo / Cualquier usuario); abrir el Funnel `tailscale funnel --bg --https=10000 http://127.0.0.1:8790`. Luego en Meta: webhook `https://mac-de-carlos.taila91cc8.ts.net:10000/webhook` + `WA_VERIFY_TOKEN`, suscribir el campo `messages`.
+- **Después:** grabar el video del paquete (VideosPromocionales), token permanente (usuario del sistema), costo por mensaje de Meta para México antes de cotizar, y mudar al Servidor Lenovo.
+- Sin servicios corriendo al cerrar el 2026-12-03 (Funnel apagado).
